@@ -43,4 +43,26 @@ pipeline{
         }
         
     }
+    
+    post{
+        success{
+            script{
+                emailext from: 'vijay.devopsprep@gmail.com',
+                to: 'vijay.devopsprep@gmail.com',
+                body: 'Build successful',
+                subject: 'Build successful'
+            }
+        }
+        
+        failure{
+            script{
+                emailext from: 'vijay.devopsprep@gmail.com',
+                to: 'vijay.devopsprep@gmail.com',
+                body: 'Build failed',
+                subject: 'Build failure'
+            }
+        }
+    }
+    
+   
 }
